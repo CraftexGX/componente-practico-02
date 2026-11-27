@@ -1,0 +1,26 @@
+<script>
+let nombre="", sueldoBasico=0, venta1=0, venta2=0, venta3=0;
+let totalVentas=0, comision=0, sueldoTotal=0;
+
+// ingreso de datos.
+nombre = prompt("Nombre del vendedor:");
+sueldoBasico = Number(prompt("Sueldo básico:"));
+venta1 = Number(prompt("Venta 1:"));
+venta2 = Number(prompt("Venta 2:"));
+venta3 = Number(prompt("Venta 3:"));
+
+// proceso.
+totalVentas = venta1 + venta2 + venta3;
+comision = totalVentas * 0.10;
+sueldoTotal = sueldoBasico + comision;
+
+// salida.
+console.log(sueldoTotal);
+document.write("Vendedor: " + nombre + "<br>" +
+               "Sueldo básico: " + sueldoBasico + "<br>" +
+               "Total de ventas: " + totalVentas + "<br>" +
+               "Total de comisiones (10%): " + comision + "<br>" +
+               "Sueldo total a recibir: " + sueldoTotal);
+
+// fin del algoritmo
+</script>

@@ -1,0 +1,47 @@
+<script>
+let numero=2, contador=0, cantA=0, cantB=0;
+let primos="", listaA="", listaB="";
+//inicio del ejercicio para los primeros 10 numeros
+while (contador < 10)
+{ // inicio del mientras.
+
+    // verificar si es primo.
+    let esPrimo = true;
+    let divisor = 2;
+
+    while (divisor < numero && esPrimo)
+    {
+        if (numero % divisor == 0) {
+            esPrimo = false;
+        }
+        divisor++;
+    }
+
+    if (esPrimo) {
+        primos = primos + numero + ", ";
+        contador++;
+
+        // contar entre 1 - 10.
+        if (numero >= 1 && numero <= 10) {
+            listaA = listaA + numero + ", ";
+            cantA++;
+        }
+
+        // contar entre 15 - 25.
+        if (numero >= 15 && numero <= 25) {
+            listaB = listaB + numero + ", ";
+            cantB++;
+        }
+    }
+
+    numero++;
+
+} // fin del mientras.
+
+console.log(primos);
+document.write("10 primeros primos: " + primos + "<br>" +
+               "Contar primos entre [1 - 10]: " + listaA + " => cantidad " + cantA + "<br>" +
+               "Contar primos entre [15 - 25]: " + listaB + " => cantidad " + cantB);
+
+// fin del algoritmo
+</script>

@@ -1,0 +1,27 @@
+<script>
+let A=0, B=0, contador=0, suma=0;
+let operacion="";
+//inicio del ejercicio para multiplicar con sumas sucesivas
+A = Number(prompt("Ingrese el valor de A:"));
+B = Number(prompt("Ingrese el valor de B:"));
+
+while (contador < B)
+{ // inicio del mientras.
+
+    suma = suma + A;
+
+    if (contador > 0) {
+        operacion = operacion + " + ";
+    }
+    operacion = operacion + A;
+
+    contador++;
+
+} // fin del mientras.
+
+console.log(suma);
+document.write("PRODUCTO P = " + A + " * " + B + " = " + (A * B) + "<br>" +
+               "SUMA SUCESIVA P = " + operacion + " = " + suma);
+
+// fin del algoritmo
+</script>
