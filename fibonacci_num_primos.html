@@ -1,0 +1,45 @@
+<script>
+let a=1, b=0, fibo=0, contador=0;
+let serie="", primos="", suma=0, cantidad=0;
+//inicio del ejercicio para calcular los numeros primos de la serie fibonacci, la suma y promedio
+while (contador < 10)
+{ // inicio del mientras.
+
+    fibo = a + b;
+    serie = serie + fibo + ", ";
+
+    // verificar si es primo.
+    let esPrimo = fibo >= 2;
+    let divisor = 2;
+
+    while (divisor < fibo && esPrimo)
+    {
+        if (fibo % divisor == 0) {
+            esPrimo = false;
+        }
+        divisor++;
+    }
+
+    if (esPrimo) {
+        primos = primos + fibo + ", ";
+        suma = suma + fibo;
+        cantidad++;
+    }
+
+    // intercambiar valores.
+    a = b;
+    b = fibo;
+    contador++;
+
+} // fin del mientras.
+
+let promedio = suma / cantidad;
+
+console.log(serie);
+document.write("Serie Fibonacci: " + serie + "<br>" +
+               "Números primos: " + primos + "<br>" +
+               "Suma: " + suma + "<br>" +
+               "Promedio: " + suma + " / " + cantidad + " = " + promedio);
+
+// fin del algoritmo
+</script>
