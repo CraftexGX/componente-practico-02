@@ -1,0 +1,39 @@
+<script>
+let n = parseInt(prompt("Cuantas notas va a ingresar?"));
+
+// Repetimos una vez por cada nota
+for (let i = 1; i <= n; i++) {
+  let texto = prompt("Ingrese la nota " + i + " (de 1 a 20):");
+
+  // Con Cancelar termina el ciclo
+  if (texto == null) {
+    break;
+  }
+
+  let nota = parseInt(texto);
+
+  // Si la nota no es valida, se vuelve a pedir
+  if (isNaN(nota) || nota < 1 || nota > 20) {
+    i--;
+    continue;
+  }
+
+  let resultado = "";
+
+  // Buscamos la letra segun la tabla
+  if (nota >= 19) {
+    resultado = "A - SOBRESALIENTE";
+  } else if (nota >= 16) {
+    resultado = "B - MUY BUENO";
+  } else if (nota >= 13) {
+    resultado = "C - BUENO";
+  } else if (nota >= 10) {
+    resultado = "D - REGULAR";
+  } else {
+    resultado = "E - DEFICIENTE";
+  }
+
+  // Mostramos el resultado
+  document.write("Nota " + nota + ": " + resultado + "<br>");
+}
+</script>
