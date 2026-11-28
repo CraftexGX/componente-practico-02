@@ -1,0 +1,26 @@
+<script>
+let A = parseInt(prompt("Ingrese el valor de A:"));
+let B = parseInt(prompt("Ingrese el valor de B:"));
+let producto = 0;
+let potencia = 1;
+
+// Si B es negativo, le quitamos el signo para repetir
+let veces = B;
+if (veces < 0) {
+  veces = -veces;
+}
+
+for (let i = 1; i <= veces; i++) {
+  producto = producto + A;   // suma sucesiva
+  potencia = potencia * A;   // multiplicacion sucesiva
+}
+
+// Ajustamos los resultados cuando B es negativo
+if (B < 0) {
+  producto = -producto;
+  potencia = 1 / potencia;
+}
+
+document.write("Producto: " + producto + "<br>");
+document.write("Potencia: " + potencia);
+</script>
