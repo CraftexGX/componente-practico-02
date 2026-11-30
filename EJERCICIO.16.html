@@ -1,0 +1,55 @@
+<script>
+// Pedir N y validar que sea mayor a 0
+let n = Number(prompt("¿Cuántas edades vas a ingresar?"));
+while (n <= 0) {
+  n = Number(prompt("N debe ser mayor a 0. Ingresa otra vez:"));
+}
+// Contadores de cada categoría
+let ninos = 0;
+let adolescentes = 0;
+let adultos = 0;
+let adultosMayores = 0;
+
+let i = 1; // contador del ciclo
+while (i <= n) {
+  let edad = Number(prompt("Ingresa la edad " + i + ":"));
+
+  // Validar que la edad esté entre 1 y 120
+  while (edad < 1 || edad > 120) {
+    edad = Number(prompt("Edad no válida (entre 1 y 120). Ingresa otra vez:"));
+  }
+
+  // Mensaje especial si la edad es mayor a 100
+  if (edad > 100) {
+    console.log("Edad " + edad + ": fuera de rango común");
+  }
+
+  // Clasificar la edad
+  if (edad < 12) {
+    ninos = ninos + 1;
+  } else if (edad < 18) {
+    adolescentes = adolescentes + 1;
+  } else if (edad < 60) {
+    adultos = adultos + 1;
+  } else {
+    adultosMayores = adultosMayores + 1;
+  }
+
+  i = i + 1; // pasar a la siguiente edad
+}
+// Resultados
+console.log("Niños: " + ninos);
+console.log("Adolescentes: " + adolescentes);
+console.log("Adultos: " + adultos);
+console.log("Adultos Mayores: " + adultosMayores);
+// Porcentaje de adultos sobre el total
+let porcentajeAdultos = adultos * 100 / n;
+console.log("% de adultos = " + porcentajeAdultos + "%");
+// Comparar menores (<18) con adultos
+let menores = ninos + adolescentes;
+if (menores > adultos) {
+  console.log("¿Hay más menores que adultos? Sí");
+} else {
+  console.log("¿Hay más menores que adultos? No");
+}
+</script>

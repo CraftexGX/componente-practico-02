@@ -1,0 +1,24 @@
+<script>
+// Pedir el número y validar que sea mayor a 0
+let n = Number(prompt("Ingresa un número entero positivo:"));
+while (n <= 0) {
+  n = Number(prompt("El número debe ser mayor a 0. Ingresa otra vez:"));
+}
+
+// Sumar todos los divisores menores que n
+let suma = 0;
+let d = 1; // posible divisor
+while (d < n) {
+  if (n % d === 0) {
+    suma = suma + d;
+  }
+  d = d + 1;
+}
+
+// Comparar la suma con el número
+if (suma === n) {
+  console.log(n + " es un número perfecto.");
+} else {
+  console.log(n + " NO es un número perfecto.");
+}
+</script>

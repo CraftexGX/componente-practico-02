@@ -1,0 +1,76 @@
+<script>
+// Pedir N y validar que sea mayor a 0
+let n = Number(prompt("¿Cuántas calificaciones vas a ingresar?"));
+while (n <= 0) {
+  n = Number(prompt("N debe ser mayor a 0. Ingresa otra vez:"));
+}
+
+// Variables para sumas, contadores, mayor y menor
+let sumaTotal = 0;
+let sumaAprob = 0;
+let cantAprob = 0;
+let sumaReprob = 0;
+let cantReprob = 0;
+let mayor = -1;   // empieza en -1 para que cualquier nota lo supere
+let menor = 21;   // empieza en 21 para que cualquier nota lo supere
+
+let i = 1; // contador del ciclo
+while (i <= n) {
+  let nota = Number(prompt("Ingresa la calificación " + i + " (0 a 20):"));
+
+  // Validar que la nota esté entre 0 y 20
+  while (nota < 0 || nota > 20) {
+    nota = Number(prompt("Nota fuera de rango (0 a 20). Ingresa otra vez:"));
+  }
+
+  // Suma general
+  sumaTotal = sumaTotal + nota;
+
+  // Aprobados (>= 14) y reprobados (< 14)
+  if (nota >= 14) {
+    sumaAprob = sumaAprob + nota;
+    cantAprob = cantAprob + 1;
+  } else {
+    sumaReprob = sumaReprob + nota;
+    cantReprob = cantReprob + 1;
+  }
+
+  // Nota más alta y más baja
+  if (nota > mayor) {
+    mayor = nota;
+  }
+  if (nota < menor) {
+    menor = nota;
+  }
+
+  i = i + 1; // pasar a la siguiente nota
+}
+
+// Promedio general
+let promedioGeneral = sumaTotal / n;
+console.log("Promedio general: " + promedioGeneral);
+
+// Promedio de aprobados (evitamos dividir entre 0)
+if (cantAprob > 0) {
+  console.log("Promedio aprobados: " + sumaAprob / cantAprob);
+} else {
+  console.log("Promedio aprobados: no hay aprobados");
+}
+
+// Promedio de reprobados (evitamos dividir entre 0)
+if (cantReprob > 0) {
+  console.log("Promedio reprobados: " + sumaReprob / cantReprob);
+} else {
+  console.log("Promedio reprobados: no hay reprobados");
+}
+
+console.log("Mayor: " + mayor + ", Menor: " + menor);
+
+// Si más del 70% aprobó, es excelente rendimiento
+let porcentajeAprob = cantAprob * 100 / n;
+if (porcentajeAprob > 70) {
+  console.log("Resultado: Excelente rendimiento");
+} else {
+  console.log("Resultado: Debe mejorar");
+}
+</script>

@@ -1,0 +1,24 @@
+<script>
+let encontrados = 0;   // cuántos perfectos llevamos
+let candidato = 2;     // el número que estamos revisando
+
+while (encontrados < 4) {
+  // Sumar los divisores del candidato
+  let suma = 0;
+  let d = 1; // posible divisor, se reinicia en cada candidato
+  while (d < candidato) {
+    if (candidato % d === 0) {
+      suma = suma + d;
+    }
+    d = d + 1;
+  }
+
+  // Si la suma es igual al número, es perfecto
+  if (suma === candidato) {
+    encontrados = encontrados + 1;
+    console.log("Perfecto " + encontrados + ": " + candidato);
+  }
+
+  candidato = candidato + 1;
+}
+</script>

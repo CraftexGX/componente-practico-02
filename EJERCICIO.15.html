@@ -1,0 +1,56 @@
+<script>
+// Pedir N y validar que sea mayor a 0
+let n = Number(prompt("¿Cuántos números enteros vas a ingresar?"));
+while (n <= 0) {
+  n = Number(prompt("N debe ser mayor a 0. Ingresa otra vez:"));
+}
+
+let sumaPosPares = 0;
+let sumaNegImpares = 0;
+let contadorMultiplos = 0;
+let cantPositivos = 0;
+let cantNegativos = 0;
+
+let i = 1; // contador del ciclo
+while (i <= n) {
+  let num = Number(prompt("Ingresa el número " + i + ":"));
+
+  // Suma de positivos pares
+  if (num > 0 && num % 2 === 0) {
+    sumaPosPares = sumaPosPares + num;
+  }
+
+  // Suma de negativos impares
+  if (num < 0 && num % 2 !== 0) {
+    sumaNegImpares = sumaNegImpares + num;
+  }
+
+  // Contar múltiplos de 3 o 5
+  if (num % 3 === 0 || num % 5 === 0) {
+    contadorMultiplos = contadorMultiplos + 1;
+  }
+
+  // Contar positivos y negativos
+  if (num > 0) {
+    cantPositivos = cantPositivos + 1;
+  }
+  if (num < 0) {
+    cantNegativos = cantNegativos + 1;
+  }
+
+  i = i + 1; // pasar al siguiente número
+}
+
+console.log("Suma positivos pares = " + sumaPosPares);
+console.log("Suma negativos impares = " + sumaNegImpares);
+console.log("Múltiplos de 3 o 5 = " + contadorMultiplos);
+
+// Comparar positivos con negativos
+if (cantPositivos > cantNegativos) {
+  console.log("Comparación: Positivos > Negativos");
+} else if (cantPositivos < cantNegativos) {
+  console.log("Comparación: Positivos < Negativos");
+} else {
+  console.log("Comparación: Positivos = Negativos");
+}
+</script>
